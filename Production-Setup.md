@@ -74,9 +74,11 @@ What we need to do first is to let our DNS (and many more features) to be manage
 
 To do so, register to [Cloudflare](https://www.cloudflare.com) and click on **Add site** as soon as you finish registration. Then follow all the steps it describes. 
 
+### Change domain name servers
 The first step after adding the site is to change your domain nameservers as the [Cloudflare article](https://support.cloudflare.com/hc/en-us/articles/205195708-Changing-your-domain-nameservers-to-Cloudflare) explains. If you are using Namecheap follow [their instructions](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain).
 
-Afterwards you will need to get your _Global API key_ in Cloudflare as described in [here](https://support.cloudflare.com/hc/en-us/articles/200167836-Managing-API-Tokens-and-Keys#12345682) so Caleb's tool (in the next step) can update the DNS A records automatically every time a node is destroyed or created in the cluster. It's under _My Profile > API Tokens > API Keys_.
+## Getting your Global API Key
+Afterwards you will need to get your _Global API key_ in Cloudflare as described in [here](https://support.cloudflare.com/hc/en-us/articles/200167836-Managing-API-Tokens-and-Keys#12345682) so Caleb's tool (in the next step) can update the DNS A records automatically every time a node is destroyed or created in the cluster. It's under _My Profile > API Tokens > API Keys_. You are going to need this when you first deploy the project with the `helm install` command. So keep it safe.
 
 ## kubernetes-cloudflare-sync
 
@@ -99,7 +101,11 @@ Then assign a cluster admin role to your user in Kubernetes, which is the one _k
 kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user $YOUR_GOOGLE_EMAIL
 ```
 
-## HTTP(s) firewall rule
+## Adding 'A' records for Kubernetes nodes
+
+What Caleb's tool is going to do is to keep updating 'A' records that would map `kubernetes.your-domain.com` to the IPs of the nodes in your cluster. For instance at the moment that's my setup:
+
+# HTTP(s) firewall rule
 
 Since we will be hitting directly our cluster nodes (through Cloudflare) where an NGINX service will be routing the requests. In order to let the traffic in we need to set a rule to the firewall to allow in the HTTPS traffic into the nodes of our cluster: 
 
