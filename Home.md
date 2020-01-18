@@ -1,4 +1,1 @@
-* Local Development
-* Production
-  - Production Provisioning
-  - Production Deployment
+[Local Develpment](https://github.com/docwhite/dreamdrugs/wiki/Local-Develoment)
