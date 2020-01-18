@@ -164,6 +164,6 @@ Now you are ready to deploy the project to GKE! Find the Global API Key from you
 ```
 helm install --dependency-update dreamdrugs deploy/dreamdrugs \
   --set cloudflare.email=yourgoogleaccount@gmail.com \
-  --set cloudflare.globalAPIKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
+  --set cloudflare.globalApiKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
   --set redis.password=pass1234
 ```
