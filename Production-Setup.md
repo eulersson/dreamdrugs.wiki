@@ -103,7 +103,24 @@ kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-ad
 
 ## Adding 'A' records for Kubernetes nodes
 
-What Caleb's tool is going to do is to keep updating 'A' records that would map `kubernetes.your-domain.com` to the IPs of the nodes in your cluster. For instance at the moment that's my setup:
+What Caleb's tool is going to do is to keep updating 'A' records that would map `kubernetes.your-domain.com` to the IPs of the nodes in your cluster. Then all we need is to point the root CNAME to kubernetes and proxy it through Cloudflare:
+
+| Type  | Name           | Content                   | Proxy status |
+|-------|----------------|---------------------------|--------------|
+| CNAME | dreamdrugs.art | kubernetes.dreamdrugs.art | ☁️ Proxied   |
+| A     | kubernetes     | 104.154.101.136           | ☁️ Proxied   |
+| A     | kubernetes     | 35.194.27.124             | ☁️ Proxied   |
+| A     | kubernetes     | 35.238.201.122            | ☁️ Proxied   |
+
+## Adding SSL for free
+
+One of the perks of Cloudflare is that it offers SSL encryption from the client to Cloudflare just one click away from their dashboard, what way many features like the permissions to get the webcam from the browser will work! (They require either to be accessible in the `localhost` namespace or to have SSL enabled, read [here](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)).
+
+To do this follow these two steps as described in [Cloudflare's documentation](https://support.cloudflare.com/hc/en-us/categories/200276247-SSL-TLS):
+
+* Go to the SSL/TLS menu under your site.
+  - Set your **SSL/TLS encryption mode** to **Flexible**.
+  - Click the **Edge Certificates** and enable **Always Use HTTPS** so it redirects all requests with scheme _http_ to _https_.
 
 # HTTP(s) firewall rule
 
