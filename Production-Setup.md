@@ -81,10 +81,14 @@ cd /tmp/kubernetes-cloudflare-sync
 PROJECT_ID=$(gcloud config get-value project)
 docker build -t gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest .
 docker push gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest
+```
 
-kubectl create secret generic cloudflare --from-literal=email=blanquer.ramon@gmail.com --from-literal=api-key=df3f558c92db5529df68e4578932783e134bd
+Now that the image is available in the cluster run the infrastructure required to run the app the image represents:
 
-kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user blanquer.ramon@gmail.com
+```
+kubectl create secret generic cloudflare --from-literal=email=$YOUR_GOOGLE_EMAIL --from-literal=api-key= YOUR_CLOUDFLARE_GLOBAL_API_KEY
+
+kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user $YOUR_GOOGLE_EMAIL
 
 kubectl apply -f 
 
