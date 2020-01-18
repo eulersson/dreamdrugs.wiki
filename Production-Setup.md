@@ -27,7 +27,7 @@ After doing so it's time to setup the SDK that gives you `gcloud` the CLI to man
 Before proceeding ensure you have:
 
 * A working Google Cloud account.
-* A project created.
+* A project created. This guide assumes you have chosen "dreamdrugs".
 * Have `gcloud` (Google Cloud SDK) installed and set up with:
   - A default zone
   - A default project
@@ -64,6 +64,8 @@ gcloud beta container --project "dreamdrugs" clusters create "dreamdrugs" \
   --enable-autorepair
 ```
 
+> The command above might fail if you haven't enabled the Kubernetes Engine API for the project you created. Just follow the error message suggestion: "Kubernetes Engine API has not been used in project xxxxxxxxxxxx before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/container.googleapis.com/overview?project=xxxxxxxxxxxx then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.".
+
 I got this command by doing the manual cluster creation as described in the article, near the end on the browser google was suggesting me the equivalent API command to the action I was doing through their Web Console.
 
 # Cloudflare
@@ -75,9 +77,11 @@ What we need to do first is to let our DNS (and many more features) to be manage
 To do so, register to [Cloudflare](https://www.cloudflare.com) and click on **Add site** as soon as you finish registration. Then follow all the steps it describes. 
 
 ### Change domain name servers
+
 The first step after adding the site is to change your domain nameservers as the [Cloudflare article](https://support.cloudflare.com/hc/en-us/articles/205195708-Changing-your-domain-nameservers-to-Cloudflare) explains. If you are using Namecheap follow [their instructions](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain).
 
 ## Getting your Global API Key
+
 Afterwards you will need to get your _Global API key_ in Cloudflare as described in [here](https://support.cloudflare.com/hc/en-us/articles/200167836-Managing-API-Tokens-and-Keys#12345682) so Caleb's tool (in the next step) can update the DNS A records automatically every time a node is destroyed or created in the cluster. It's under _My Profile > API Tokens > API Keys_. You are going to need this when you first deploy the project with the `helm install` command. So keep it safe.
 
 ## kubernetes-cloudflare-sync
@@ -88,9 +92,9 @@ Build and push Caleb Doxey's image to your Google Cloud's Registry as he describ
 git clone git@github.com:calebdoxsey/kubernetes-cloudflare-sync.git /tmp/kubernetes-cloudflare-sync
 cd /tmp/kubernetes-cloudflare-sync
 
-PROJECT_ID=$(gcloud config get-value project)
-docker build -t gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest .
-docker push gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest
+# Build and push. In this case my project ID is dreamdrugs, update the "dreamdrugs" portion below accordingly.
+docker build -t gcr.io/dreamdrugs/kubernetes-cloudflare-sync:latest .
+docker push gcr.io/dreamdrugs/kubernetes-cloudflare-sync:latest
 ```
 
 > If you have authorization problems when pushing to gcr.io you might want to read about authorizing docker as explained in [Google's documentation](https://cloud.google.com/container-registry/docs/pushing-and-pulling). A `gcloud auth configure-docker` should suffice.
@@ -98,7 +102,14 @@ docker push gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest
 Then assign a cluster admin role to your user in Kubernetes, which is the one _kubernetes-cloudflare-sync_ is going to use.
 
 ```
-kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user $YOUR_GOOGLE_EMAIL
+# Ensure kubectl is pointing to GKE.
+gcloud container clusters get-credentials dreamdrugs
+
+# You can check you are indeed in the right context by checking the output of
+kubectl config get-contexts
+
+# Create the role binding.
+kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user your-google-acount@gmail.com
 ```
 
 ## Adding 'A' records for Kubernetes nodes
@@ -138,10 +149,10 @@ gcloud compute --project=dreamdrugs firewall-rules create http \
 
 # Deployment
 
-Now you are ready to deploy the project to GKE!
+Now you are ready to deploy the project to GKE! Find the Global API Key from your Cloudflare account and let Helm handle the rollouts:
 
 ```
 helm install --dependency-update dreamdrugs deploy/dreamdrugs \
-  --set cloudflareGlobalAPIKey=YOUR_CLOUDFLARE_GLOBAL_API_KEY \
+  --set cloudflareGlobalAPIKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
   --set redis.password=pass1234
 ```
