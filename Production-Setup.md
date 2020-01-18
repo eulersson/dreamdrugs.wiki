@@ -149,6 +149,16 @@ gcloud compute --project=dreamdrugs firewall-rules create http \
 
 # Deployment
 
+First we need to build all the images that are needed to gcr.io and push them.
+
+```
+docker build -t gcr.io/dreamdrugs/backend ./backend
+docker push gcr.io/dreamdrugs/backend
+
+docker build -t gcr.io/dreamdrugs/frontend ./frontend
+docker push gcr.io/dreamdrugs/frontend
+```
+
 Now you are ready to deploy the project to GKE! Find the Global API Key from your Cloudflare account and let Helm handle the rollouts:
 
 ```
