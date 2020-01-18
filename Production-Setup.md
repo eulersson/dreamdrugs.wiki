@@ -68,11 +68,19 @@ I got this command by doing the manual cluster creation as described in the arti
 
 # Cloudflare
 
-First of all you will need to get a Cloudflare Token
+## Add site to Cloudflare
+
+What we need to do first is to let our DNS (and many more features) to be managed, free of cost, by Cloudflare.
+
+To do so, register to [Cloudflare](https://www.cloudflare.com) and click on **Add site** as soon as you finish registration. Then follow all the steps it describes. 
+
+The first step after adding the site is to change your domain nameservers as the [Cloudflare article](https://support.cloudflare.com/hc/en-us/articles/205195708-Changing-your-domain-nameservers-to-Cloudflare) explains. If you are using Namecheap follow [their instructions](https://www.namecheap.com/support/knowledgebase/article.aspx/767/10/how-to-change-dns-for-a-domain).
+
+Afterwards you will need to get your _Global API key_ in Cloudflare as described in [here](https://support.cloudflare.com/hc/en-us/articles/200167836-Managing-API-Tokens-and-Keys#12345682) so Caleb's tool (in the next step) can update the DNS A records automatically every time a node is destroyed or created in the cluster. It's under _My Profile > API Tokens > API Keys_.
 
 ## kubernetes-cloudflare-sync
 
-Build and push Caleb Doxey's image as he describes in his [GitHub repository](https://github.com/calebdoxsey/kubernetes-cloudflare-sync):
+Build and push Caleb Doxey's image to your Google Cloud's Registry as he describes in his [GitHub repository](https://github.com/calebdoxsey/kubernetes-cloudflare-sync):
 
 ```
 git clone git@github.com:calebdoxsey/kubernetes-cloudflare-sync.git /tmp/kubernetes-cloudflare-sync
@@ -83,41 +91,12 @@ docker build -t gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest .
 docker push gcr.io/"$PROJECT_ID"/kubernetes-cloudflare-sync:latest
 ```
 
-Now that the image is available in the cluster run the infrastructure required to run the app the image represents:
+> If you have authorization problems when pushing to gcr.io you might want to read about authorizing docker as explained in [Google's documentation](https://cloud.google.com/container-registry/docs/pushing-and-pulling). A `gcloud auth configure-docker` should suffice.
+
+Then assign a cluster admin role to your user in Kubernetes, which is the one _kubernetes-cloudflare-sync_ is going to use.
 
 ```
-kubectl create secret generic cloudflare --from-literal=email=$YOUR_GOOGLE_EMAIL --from-literal=api-key= YOUR_CLOUDFLARE_GLOBAL_API_KEY
-
 kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user $YOUR_GOOGLE_EMAIL
-
-kubectl apply -f 
-
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: kubernetes-cloudflare-sync
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRole
-metadata:
-  name: kubernetes-cloudflare-sync
-rules:
-- apiGroups: [""]
-  resources: ["nodes"]
-  verbs: ["list", "watch"]
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: ClusterRoleBinding
-metadata:
-  name: kubernetes-cloudflare-sync-viewer
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: kubernetes-cloudflare-sync
-subjects:
-- kind: ServiceAccount
-  name: kubernetes-cloudflare-sync
-  namespace: default
 ```
 
 ## HTTP(s) firewall rule
@@ -134,6 +113,12 @@ gcloud compute --project=dreamdrugs firewall-rules create http \
   --source-ranges=0.0.0.0/0
 ```
 
-# Secrets
-
 # Deployment
+
+Now you are ready to deploy the project to GKE!
+
+```
+helm install --dependency-update dreamdrugs deploy/dreamdrugs \
+  --set cloudflareGlobalAPIKey=YOUR_CLOUDFLARE_GLOBAL_API_KEY \
+  --set redis.password=pass1234
+```
