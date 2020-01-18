@@ -109,7 +109,7 @@ gcloud container clusters get-credentials dreamdrugs
 kubectl config get-contexts
 
 # Create the role binding.
-kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user your-google-acount@gmail.com
+kubectl create clusterrolebinding cluster-admin-binding --clusterrole cluster-admin --user yourgoogleacount@gmail.com
 ```
 
 ## Adding 'A' records for Kubernetes nodes
@@ -153,6 +153,7 @@ Now you are ready to deploy the project to GKE! Find the Global API Key from you
 
 ```
 helm install --dependency-update dreamdrugs deploy/dreamdrugs \
-  --set cloudflareGlobalAPIKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
+  --set cloudflare.email=yourgoogleaccount@gmail.com \
+  --set cloudflare.globalAPIKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
   --set redis.password=pass1234
 ```
