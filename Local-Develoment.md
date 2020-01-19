@@ -12,13 +12,26 @@ For local development the deployment assumes the _redis-secret_ exists on the cl
 kubectl create secret generic redis-secret --from-literal=redis-password=pass1234
 ```
 
-# SSL
+# Developing without SSL
 
-Since now many browsers like Google Chrome won't let you get user media on insecure contexts we will need a self-signed certificate on our cluster.
+Since now many browsers like Google Chrome won't let you get user media on insecure contexts (those without SSL encryption) we will need to tell Chrome to add an exception to the domain name that points to our minikube.
 
 > getUserMedia() is a powerful feature which can only be used in secure contexts; in insecure contexts, navigator.mediaDevices is undefined, preventing access to getUserMedia(). A secure context is, in short, a page loaded using HTTPS or the file:/// URL scheme, or a page loaded from localhost. (from: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 
-Since we don't use `localhost` and we use the _minikube_'s IP address we need to provision a certificate to allow SSL encrypted traffic.
+First off prepare the domain name you would like to use for development and point it to the minikube's IP. In my case I will use `dreamdrugs.local`
+
+```
+sudo -- sh -c "echo \"$(minikube ip) dreamdrugs.local\"  >> /etc/hosts"
+```
+
+And in your browser allow an exception to treat `dreamdrugs.local` as not insecure.
+
+## Google Chrome
+
+You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="dreamdrugs.local"`
+
+Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure`: chrome://flags/#unsafely-treat-insecure-origin-as-secure
+
 
 # Continuous Development
 
