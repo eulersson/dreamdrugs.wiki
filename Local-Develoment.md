@@ -30,7 +30,7 @@ And in your browser allow an exception to treat `dreamdrugs.local` as not insecu
 
 You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="dreamdrugs.local"`.
 
-Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure`: chrome://flags/#unsafely-treat-insecure-origin-as-secure. Then just type `https://dreamdrugs.local` and you are done.
+Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `https://dreamdrugs.local` by pasting it into the text box (you don't want to allow ALL insecure origins!).
 
 # Continuous Development
 
