@@ -62,12 +62,11 @@ Great! Now you have the _skaffold_ binary you want to use under `~/Forks/skaffol
 
 ## Running skaffold
 
-Change to project root you cloned the repo into.
+Change directory to project root you cloned the repo into.
 
 ```
-cd /path/to/dreamdrugs
 ~/Forks/skaffold/out/skaffold dev
 ```
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
-paste it to your browser using `https://`.
+paste it to your browser using `http://`.
