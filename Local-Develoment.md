@@ -4,6 +4,16 @@ A local Kubernetes cluster is needed to develop the application, _minikube_ help
 
 [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
 
+The Kubernetes CLI is also needed:
+
+[Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+
+# Docker
+
+You also will need Docker installed.
+
+[Install Docker](https://docs.docker.com/install/)
+
 # Secrets
 
 For local development the deployment assumes the _redis-secret_ exists on the cluster:
@@ -55,7 +65,8 @@ Great! Now you have the _skaffold_ binary you want to use under `~/Forks/skaffol
 Change to project root you cloned the repo into.
 
 ```
-~/Forks/skaffold/out/skaffold
+cd /path/to/dreamdrugs
+~/Forks/skaffold/out/skaffold dev
 ```
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
