@@ -51,7 +51,23 @@ Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-
 
 # Continuous Development
 
-Change directory to project root you cloned the repo into.
+First make sure your *kubectl* is pointing at the right Kubernetes context:
+
+```
+➜  dreamdrugs git:(master) kubectl config get-contexts
+CURRENT   NAME                                      CLUSTER                                   AUTHINFO                                  NAMESPACE
+          gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs
+*         minikube                                  minikube                                  minikube
+```
+
+Make sure you don't run it to a production cluster! If it's not pointing to `minikube` you can run:
+
+```
+➜  dreamdrugs git:(master) kubectl config set-context minikube
+Context "minikube" modified.
+```
+
+Then change directory to project root you cloned the repo into.
 
 ```
 skaffold dev
