@@ -22,6 +22,10 @@ You also will need Docker installed.
 
 [Install Docker](https://docs.docker.com/install/)
 
+Have *Docker Machine* installed as well:
+
+[Install Docker Machine](https://docs.docker.com/machine/install-machine/)
+
 # Skaffold
 
 *Skaffold* is used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
