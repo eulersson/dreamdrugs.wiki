@@ -10,6 +10,12 @@ After installing it, spin off a local Kubernetes cluster:
 $ minikube start
 ```
 
+And write down your virtual machine's IP:
+
+```
+$ minikube ip
+```
+
 > After playing with the project feel free to destroy your entire cluster with `minikube delete`.
 
 The Kubernetes CLI is also needed:
@@ -35,19 +41,11 @@ Since now many browsers like Google Chrome won't let you get user media on insec
 
 > getUserMedia() is a powerful feature which can only be used in secure contexts; in insecure contexts, navigator.mediaDevices is undefined, preventing access to getUserMedia(). A secure context is, in short, a page loaded using HTTPS or the file:/// URL scheme, or a page loaded from localhost. (from: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
 
-First off prepare the domain name you would like to use for development and point it to the minikube's IP. In my case I will use `dreamdrugs.local`
-
-```
-$ sudo -- sh -c "echo \"$(minikube ip) dreamdrugs.local\"  >> /etc/hosts"
-```
-
-And in your browser allow an exception to treat `dreamdrugs.local` as not insecure. This varies depending on the browser you use.
-
 ## Google Chrome
 
-You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="dreamdrugs.local"`.
+You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="https://YOUR_MINIKUBE_IP_ADDRESS"`.
 
-Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `https://dreamdrugs.local` by pasting it into the text box (you don't want to allow ALL insecure origins!).
+Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `https://YOUR_MINIKUBE_IP_ADDRESS` by pasting it into the text box (you don't want to allow ALL insecure origins).
 
 # Continuous Development
 
