@@ -7,7 +7,7 @@ A local Kubernetes cluster is needed to develop the application, _minikube_ help
 After installing it, spin off a local Kubernetes cluster:
 
 ```
-minikube start
+$ minikube start
 ```
 
 > After playing with the project feel free to destroy your entire cluster with `minikube delete`.
@@ -38,7 +38,7 @@ Since now many browsers like Google Chrome won't let you get user media on insec
 First off prepare the domain name you would like to use for development and point it to the minikube's IP. In my case I will use `dreamdrugs.local`
 
 ```
-sudo -- sh -c "echo \"$(minikube ip) dreamdrugs.local\"  >> /etc/hosts"
+$ sudo -- sh -c "echo \"$(minikube ip) dreamdrugs.local\"  >> /etc/hosts"
 ```
 
 And in your browser allow an exception to treat `dreamdrugs.local` as not insecure. This varies depending on the browser you use.
@@ -54,7 +54,7 @@ Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-
 First make sure your *kubectl* is pointing at the right Kubernetes context:
 
 ```
-➜  dreamdrugs git:(master) kubectl config get-contexts
+$ kubectl config get-contexts
 CURRENT   NAME                                      CLUSTER                                   AUTHINFO                                  NAMESPACE
           gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs
 *         minikube                                  minikube                                  minikube
@@ -63,14 +63,14 @@ CURRENT   NAME                                      CLUSTER                     
 Make sure you don't run it to a production cluster! If it's not pointing to `minikube` you can run:
 
 ```
-➜  dreamdrugs git:(master) kubectl config set-context minikube
+$ kubectl config set-context minikube
 Context "minikube" modified.
 ```
 
 Then change directory to project root you cloned the repo into.
 
 ```
-skaffold dev
+$ skaffold dev
 ```
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
@@ -81,7 +81,7 @@ paste it to your browser using `http://`.
 You can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon by running the following:
 
 ```
-eval $(minikube docker-env)
+$ eval $(minikube docker-env)
 ```
 
 Only on that shell you will be able to list all the containers, images, or run any other Docker command as you were inside the Minikube virtual machine.
@@ -89,5 +89,5 @@ Only on that shell you will be able to list all the containers, images, or run a
 If you want to undo this action you can run:
 
 ```
-eval $(minikube docker-env --unset)
+$ eval $(minikube docker-env --unset)
 ```
