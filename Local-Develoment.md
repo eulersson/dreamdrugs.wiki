@@ -4,7 +4,7 @@ A local Kubernetes cluster is needed to develop the application, _minikube_ help
 
 [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
 
-After installing it, spin off Kubernetes:
+After installing it, spin off a local Kubernetes cluster:
 
 ```
 minikube start
