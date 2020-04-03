@@ -22,10 +22,6 @@ You also will need Docker installed.
 
 [Install Docker](https://docs.docker.com/install/)
 
-Have *Docker Machine* installed as well:
-
-[Install Docker Machine](https://docs.docker.com/machine/install-machine/)
-
 # Skaffold
 
 *Skaffold* is used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
@@ -63,3 +59,19 @@ skaffold dev
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
 paste it to your browser using `http://`.
+
+# Docker Interaction
+
+You can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon by running the following:
+
+```
+eval $(minikube docker-env)
+```
+
+Only on that shell you will be able to list all the containers, images, or run any other Docker command as you were inside the Minikube virtual machine.
+
+If you want to undo this action you can run:
+
+```
+eval $(minikube docker-env --unset)
+```
