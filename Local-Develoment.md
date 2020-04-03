@@ -4,6 +4,14 @@ A local Kubernetes cluster is needed to develop the application, _minikube_ help
 
 [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
 
+After installing it, spin off Kubernetes:
+
+```
+minikube start
+```
+
+> After playing with the project feel free to destroy your entire cluster with `minikube delete`.
+
 The Kubernetes CLI is also needed:
 
 [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
@@ -14,13 +22,12 @@ You also will need Docker installed.
 
 [Install Docker](https://docs.docker.com/install/)
 
-# Secrets
+# Skaffold
 
-For local development the deployment assumes the _redis-secret_ exists on the cluster:
+*Skaffold* is used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
+infrastructure change involved (e.g. Kubernetes manifest files).
 
-```
-kubectl create secret generic redis-secret --from-literal=redis-password=pass1234
-```
+[Install Skaffold](https://skaffold.dev/docs/install/)
 
 # Browsers and Insecure Origins
 
@@ -44,28 +51,10 @@ Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-
 
 # Continuous Development
 
-## Installing skaffold
-
-*skaffold* is used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
-infrastructure change involved (e.g. Kubernetes manifest files).
-
-The problem however is that this project uses version 3 of _Helm_ to deploy the infrastructure, and the current latest _skaffold_ is still on version 2. There's an [issue page](https://github.com/GoogleContainerTools/skaffold/issues/2142) where a developer provided a fork that actually works pretty well so you need to compile it.
-
-```
-mkdir -p ~/Forks/skaffold
-git clone git@github.com:ktarplee/skaffold.git ~/Forks/skaffold
-cd ~/Forks/skaffold
-make
-```
-
-Great! Now you have the _skaffold_ binary you want to use under `~/Forks/skaffold/out/skaffold`. You will have to execute this one when you do the local development.
-
-## Running skaffold
-
 Change directory to project root you cloned the repo into.
 
 ```
-~/Forks/skaffold/out/skaffold dev
+skaffold dev
 ```
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
