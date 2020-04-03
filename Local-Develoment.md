@@ -24,7 +24,7 @@ You also will need Docker installed.
 
 # Skaffold
 
-*Skaffold* is used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
+Used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
 infrastructure change involved (e.g. Kubernetes manifest files).
 
 [Install Skaffold](https://skaffold.dev/docs/install/)
