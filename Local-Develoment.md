@@ -22,6 +22,10 @@ The Kubernetes CLI is also needed:
 
 [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
 
+Here's a handy reference to keep open in a tab:
+
+* [kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
+
 # Docker
 
 You also will need Docker installed.
@@ -80,14 +84,34 @@ Some insight on how to do remote debugging using a Kubernetes system.
 
 ## Python
 
-Guides:
-* [How do you debug python code with kubernetes and skaffold?](https://stackoverflow.com/a/54884376/2649699)
-
 Tools:
+
 * [python-remote-pdb](https://github.com/ionelmc/python-remote-pdb)
 * [pdb++](https://github.com/pdbpp/pdbpp)
 
-First set a breakpoint with `import remote_pdb` and `remote_pdb.set_trace()`, when that line hits on the Kubernetes pod's container, it will wait, then you can attach to it and walk through as you would do locally with any other debugger:
+First set a breakpoint with `import remote_pdb` and `remote_pdb.set_trace()`, when that line hits on the Kubernetes pod's container, it will wait, then you can attach to it and walk through.
+
+Check the logs to see what port it connects to:
+
+```
+[skaffold-helm-dreamdrugs-backend-xxx backend] RemotePdb session open at 127.0.0.1:34769, waiting for connection ...
+```
+
+To interactively walk through the lines of the application follow these steps:
+
+```
+# Find what's the pod running the backend.
+[you@your-machine]$ POD_NAME=$(kubectl get pods --selector=app=skaffold-helm-dreamdrugs-backend -o jsonpath='{.items[*].metadata.name}')
+
+[you@your-machine]$ echo $POD_NAME
+skaffold-helm-dreamdrugs-backend-xxx
+
+# Run an interactive bash (if it has it, otheriwse use `sh`) shell into that container.
+[you@your-machine]$ kubectl exec $POD_NAME -t -i bash
+
+# You can now attach to the debugger.
+[root@ skaffold-helm-dreamdrugs-backend-xxx]$ rlwrap socat - tcp:127.0.0.1:4444
+```
 
 # Docker Interaction
 
