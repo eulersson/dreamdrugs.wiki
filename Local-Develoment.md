@@ -74,6 +74,21 @@ $ skaffold dev
 Figure out the address you need to visit by running `minikube ip` on another shell and
 paste it to your browser using `http://`.
 
+# Debugging
+
+Some insight on how to do remote debugging using a Kubernetes system.
+
+## Python
+
+Guides:
+* [How do you debug python code with kubernetes and skaffold?](https://stackoverflow.com/a/54884376/2649699)
+
+Tools:
+* [python-remote-pdb](https://github.com/ionelmc/python-remote-pdb)
+* [pdb++](https://github.com/pdbpp/pdbpp)
+
+First set a breakpoint with `import remote_pdb` and `remote_pdb.set_trace()`, when that line hits on the Kubernetes pod's container, it will wait, then you can attach to it and walk through as you would do locally with any other debugger:
+
 # Docker Interaction
 
 You can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon by running the following:
