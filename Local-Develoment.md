@@ -127,6 +127,12 @@ skaffold-helm-dreamdrugs-backend-xxx
  59         input_base64_image = data.pop('image')
 ```
 
+## NodeJS
+
+For the frontend server side debugging, we could use a setup similar to the one described in the following article. I still have to figure it out!
+
+* [Debugging remote Node.js application running in a Docker container](https://codefresh.io/docker-tutorial/debug_node_in_docker/)
+
 # Docker Interaction
 
 If you ever have to manipulate the builds of the Docker images for whatever reason, you can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon instead of your host machine's by running the following:
