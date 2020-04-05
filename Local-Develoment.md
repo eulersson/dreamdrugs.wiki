@@ -2,7 +2,7 @@
 
 A local Kubernetes cluster is needed to develop the application, _minikube_ help us provision one.
 
-[Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
+* [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
 
 After installing it, spin off a local Kubernetes cluster:
 
@@ -20,7 +20,7 @@ $ minikube ip
 
 The Kubernetes CLI is also needed:
 
-[Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+* [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
 
 Here's a handy reference to keep open in a tab:
 
@@ -30,14 +30,14 @@ Here's a handy reference to keep open in a tab:
 
 You also will need Docker installed.
 
-[Install Docker](https://docs.docker.com/install/)
+* [Install Docker](https://docs.docker.com/install/)
 
 # Skaffold
 
 Used to ease the development *Kubernetes* workflow. It watches for changes, and judges if those changes require a Docker rebuild of the image or simply some files can be copied from a local source to a destination container location (updating all the pods), and not only that, but updates to align with any other
 infrastructure change involved (e.g. Kubernetes manifest files).
 
-[Install Skaffold](https://skaffold.dev/docs/install/)
+* [Install Skaffold](https://skaffold.dev/docs/install/)
 
 # Browsers and Insecure Origins
 
