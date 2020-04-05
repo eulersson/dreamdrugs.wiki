@@ -111,7 +111,7 @@ skaffold-helm-dreamdrugs-backend-xxx
 
 # You can now attach to the debugger!
 # Note: The Up and Down arrows work! Thanks to the described steps on python-remote-pdb's README.
-[root@ skaffold-helm-dreamdrugs-backend-xxx]$ rlwrap socat - tcp:127.0.0.1:4444
+[root@ skaffold-helm-dreamdrugs-backend-xxx]$ rlwrap socat - tcp:127.0.0.1:34769
 [16] > /dreamdrugs/backend/app.py(55)dream()
 -> data = request.get_json()
 (Pdb++) l
