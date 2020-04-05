@@ -109,13 +109,27 @@ skaffold-helm-dreamdrugs-backend-xxx
 # Run an interactive bash (if it has it, otheriwse use `sh`) shell into that container.
 [you@your-machine]$ kubectl exec $POD_NAME -t -i bash
 
-# You can now attach to the debugger.
+# You can now attach to the debugger!
+# Note: The Up and Down arrows work! Thanks to the described steps on python-remote-pdb's README.
 [root@ skaffold-helm-dreamdrugs-backend-xxx]$ rlwrap socat - tcp:127.0.0.1:4444
+[16] > /dreamdrugs/backend/app.py(55)dream()
+-> data = request.get_json()
+(Pdb++) l
+ 50         """
+ 51         import remote_pdb
+ 52         remote_pdb.set_trace()
+ 53
+ 54         # Data from POST request as JSON.
+ 55  ->     data = request.get_json()
+ 56
+ 57         # Get the model instance and image path.
+ 58         model = MODELS[data.pop('model')]()
+ 59         input_base64_image = data.pop('image')
 ```
 
 # Docker Interaction
 
-You can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon by running the following:
+If you ever have to manipulate the builds of the Docker images for whatever reason, you can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon instead of your host machine's by running the following:
 
 ```
 $ eval $(minikube docker-env)
