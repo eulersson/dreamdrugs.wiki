@@ -57,6 +57,8 @@ You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-sec
 
 Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `http://YOUR_MINIKUBE_IP_ADDRESS` by pasting it into the text box (you don't want to allow ALL insecure origins).
 
+Or if you prefer, have that option to `https://local.dreamdrugs.art` and every time you stop and start minikube have its IP in `/etc/hosts`.
+
 # Continuous Development
 
 First make sure your *minikube* machine is running with `minikube start` and ensure *kubectl* is pointing at the right Kubernetes context (which is minikube's):
