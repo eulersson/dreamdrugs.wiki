@@ -53,9 +53,9 @@ Since now many browsers like Google Chrome won't let you get user media on insec
 
 ## Google Chrome
 
-You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="https://YOUR_MINIKUBE_IP_ADDRESS"`.
+You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="http://YOUR_MINIKUBE_IP_ADDRESS"`.
 
-Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `https://YOUR_MINIKUBE_IP_ADDRESS` by pasting it into the text box (you don't want to allow ALL insecure origins).
+Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `http://YOUR_MINIKUBE_IP_ADDRESS` by pasting it into the text box (you don't want to allow ALL insecure origins).
 
 # Continuous Development
 
