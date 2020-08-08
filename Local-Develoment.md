@@ -53,7 +53,7 @@ Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-
 
 # Continuous Development
 
-First make sure your *kubectl* is pointing at the right Kubernetes context:
+First make sure your *minikube* machine is running with `minikube start` and ensure *kubectl* is pointing at the right Kubernetes context (which is minikube's):
 
 ```
 $ kubectl config get-contexts
