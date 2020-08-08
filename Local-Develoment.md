@@ -4,10 +4,16 @@ A local Kubernetes cluster is needed to develop the application, _minikube_ help
 
 * [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
 
+## VirtualBox
+
+Minikube can use various drivers to initialize a K8 (short for Kubernetes) cluster. There's various options like `hyperkit`, `docker`, `virtualbox`, `vmware`... It always used to be `virtualbox` by default (I believe), recently they changed it to auto-detection which uses docker, and that doesn't work yet in our case, because we need to access the cluster IP directly instead of routing through services, the reason for that is explained in [this article](https://www.doxsey.net/blog/kubernetes--the-surprisingly-affordable-platform-for-personal-projects) where we have NGINX running on a POD bound to the host network directly to save the money a `LoadBalancer` would cost on the cloud service providers. More on that on [[ Link text | Production-Setup#overview ]].
+
+## Initialize a K8 cluster on the VM with Minikube
+
 After installing it, spin off a local Kubernetes cluster:
 
 ```
-$ minikube start
+$ minikube start --driver virtualbox
 ```
 
 And write down your virtual machine's IP:
