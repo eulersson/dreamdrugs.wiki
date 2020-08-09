@@ -45,20 +45,6 @@ infrastructure change involved (e.g. Kubernetes manifest files).
 
 * [Install Skaffold](https://skaffold.dev/docs/install/)
 
-# Browsers and Insecure Origins
-
-Since now many browsers like Google Chrome won't let you get user media on insecure contexts (those without SSL encryption) we will need to tell Chrome to add an exception to the domain name that points to our minikube.
-
-> getUserMedia() is a powerful feature which can only be used in secure contexts; in insecure contexts, navigator.mediaDevices is undefined, preventing access to getUserMedia(). A secure context is, in short, a page loaded using HTTPS or the file:/// URL scheme, or a page loaded from localhost. (from: https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
-
-## Google Chrome
-
-You can either start Google Chrome with `--unsafely-treat-insecure-origin-as-secure="http://YOUR_MINIKUBE_IP_ADDRESS"`.
-
-Or you can whitelist it by opening `chrome://flags` and searching for `unsafely-treat-insecure-origin-as-secure` (or just copy and paste this into Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`) and then *Enable* it and limit it to `http://YOUR_MINIKUBE_IP_ADDRESS` by pasting it into the text box (you don't want to allow ALL insecure origins).
-
-Or if you prefer, have that option to `https://local.dreamdrugs.art` and every time you stop and start minikube have its IP in `/etc/hosts`.
-
 # Continuous Development
 
 First make sure your *minikube* machine is running with `minikube start` and ensure *kubectl* is pointing at the right Kubernetes context (which is minikube's):
@@ -85,6 +71,12 @@ $ skaffold dev
 
 Figure out the address you need to visit by running `minikube ip` on another shell and
 paste it to your browser using `http://`.
+
+# Invalid SSL Certificates (Self-Signed)
+
+Since the HTTPS in local development uses a self-signed certificate the browser displays red windows.
+
+In the case of *Google Chrome* the `NET::ERR_CERT_INVALID` message is shown. You can continue by typing on that screen `thisisunsafe`.
 
 # Debugging
 
