@@ -162,8 +162,12 @@ docker push gcr.io/dreamdrugs/frontend
 Now you are ready to deploy the project to GKE! Find the Global API Key from your Cloudflare account and let Helm handle the rollouts:
 
 ```
-helm install --dependency-update dreamdrugs deploy/dreamdrugs \
+helm install  --dependency-update dreamdrugs deploy/dreamdrugs \
+  --set backendImage=gcr.io/dreamdrugs/backend \
+  --set frontendImage=gcr.io/dreamdrugs/frontend \
+  --set redis.master.persistence.enabled=false \
+  --set redis.slave.persistence.enabled=false \
+  --set redis.password=foobar1234 \
   --set cloudflare.email=yourgoogleaccount@gmail.com \
-  --set cloudflare.globalApiKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
-  --set redis.password=pass1234
+  --set cloudflare.globalApiKey=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
