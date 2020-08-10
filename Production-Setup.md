@@ -14,7 +14,7 @@ First of all I would suggest buying a domain.
 
 I would suggest one from [Namecheap](https://www.namecheap.com). _dreamdrugs.art_ costed me $4.88.
 
-Later on we will mess with the DNS configuration to proxy our traffic through Cloudflare to avoid having to pay Google's Load Balancer.
+Later on we will configure DNS settings to proxy our traffic through Cloudflare to avoid having to pay Google's Load Balancer! Every time a new node appears on our cluster it will be registered with Cloudflare as an *A Alias*.
 
 # Google Cloud
 
