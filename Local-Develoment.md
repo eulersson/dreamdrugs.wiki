@@ -60,7 +60,7 @@ Make sure you don't run it to a production cluster! If it's not pointing to `min
 
 ```
 $ kubectl config use-context minikube
-Context "minikube" modified.
+Switched to context "minikube".
 ```
 
 Then change directory to project root you cloned the repo into.
