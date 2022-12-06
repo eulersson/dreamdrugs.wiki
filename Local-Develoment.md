@@ -59,7 +59,7 @@ CURRENT   NAME                                      CLUSTER                     
 Make sure you don't run it to a production cluster! If it's not pointing to `minikube` you can run:
 
 ```
-$ kubectl config set-context minikube
+$ kubectl config use-context minikube
 Context "minikube" modified.
 ```
 
