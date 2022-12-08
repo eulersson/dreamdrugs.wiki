@@ -1,42 +1,28 @@
-# Minikube
+# Rancher Desktop
 
-A local Kubernetes cluster is needed to develop the application, _minikube_ help us provision one.
+For development I recommend using (instead of the propietary Docker Desktop) the 100% open-source [Rancher Desktop](https://rancherdesktop.io/) which gives us both Kubernetes provisioning and container management (image building and pushing, running containers outside the cluster, and more).
 
-* [Install Minikube](https://kubernetes.io/docs/tasks/tools/install-minikube/)
+> An open-source desktop application for Mac, Windows and Linux. Rancher Desktop runs Kubernetes and container management on your desktop. You can choose the version of Kubernetes you want to run. You can build, push, pull, and run container images using either containerd or Moby (dockerd). The container images you build can be run by Kubernetes immediately without the need for a registry.
 
-## VirtualBox
+Follow the Rancher Desktop [installation instructions](https://docs.rancherdesktop.io/getting-started/installation). If on a macOS you can `brew install rancher-desktop`.
 
-Minikube can use various drivers to initialize a K8 (short for Kubernetes) cluster. There's various options like `hyperkit`, `docker`, `virtualbox`, `vmware`... It always used to be `virtualbox` by default (I believe), recently they changed it to auto-detection which uses docker, and that doesn't work yet in our case, because we need to access the cluster IP directly instead of routing through services, the reason for that is explained in [this article](https://www.doxsey.net/blog/kubernetes--the-surprisingly-affordable-platform-for-personal-projects) where we have NGINX running on a POD bound to the host network directly to save the money a `LoadBalancer` would cost on the cloud service providers. More on that on [[ Link text | Production-Setup#overview ]].
-
-## Initialize a K8 cluster on the VM with Minikube
-
-After installing it, spin off a local Kubernetes cluster:
+Since we will be using [Skaffold](https://skaffold.dev/) for development we will have to use `dockerd` instead of `containerd` as the container engine used by Rancher Desktop:
 
 ```
-$ minikube start --driver virtualbox
+Rancher Desktop > Preferences > Container Engine > dockerd (moby)
 ```
 
-And write down your virtual machine's IP:
+If you want to know why I prefer Rancher Desktop over minikube check [[ Why not minikube? | Production-Setup#Why-not-minikube ]] on the FAQs section.
 
-```
-$ minikube ip
-```
+## Setup Requirements
 
-> After playing with the project feel free to destroy your entire cluster with `minikube delete`.
+If you are using Rancher Desktop you can skip reading this, but otherwise you have to be careful when choosing the Kubernetes provider (k3d, k3s, minikube, kind, ...).
 
-The Kubernetes CLI is also needed:
+The production setup of this project relies on the idea of having DNS routes on Cloudflare that point directly to the Kubernetes node IPs at ports 80 and 443. That means that if you want to mimic production your nodes should be reachable by IP and your node ports be reachable.
 
-* [Install kubectl](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+I stay away from ingress because having it means the cloud provisioner would place a load balancer in front and that costs considerable money for toy projects like this one. If you want to understand the architecture of this project I took it from [this article](https://www.doxsey.net/blog/kubernetes--the-surprisingly-affordable-platform-for-personal-projects) where we have 1 NGINX pod running on each node (that's what `DaemonSet` can do) bound to the host network directly to save load balancer costs.
 
-Here's a handy reference to keep open in a tab:
-
-* [kubectl Cheat Sheet](https://kubernetes.io/docs/reference/kubectl/cheatsheet/)
-
-# Docker
-
-You also will need Docker installed.
-
-* [Install Docker](https://docs.docker.com/install/)
+More on that on [[ Production Setup - Overview | Production-Setup#overview ]].
 
 # Skaffold
 
@@ -51,16 +37,18 @@ First make sure your *minikube* machine is running with `minikube start` and ens
 
 ```
 $ kubectl config get-contexts
-CURRENT   NAME                                      CLUSTER                                   AUTHINFO                                  NAMESPACE
-          gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs   gke_dreamdrugs_us-central1-a_dreamdrugs
-*         minikube                                  minikube                                  minikube
+CURRENT     NAME                 CLUSTER               AUTHINFO             NAMESPACE
+            arn:aws:eks:...      arn:aws:eks:...       arn:aws:eks:...
+            docker-desktop       docker-desktop        docker-desktop        
+*           rancher-desktop      rancher-desktop       rancher-desktop       
+            minikube             minikube              minikube             default
 ```
 
 Make sure you don't run it to a production cluster! If it's not pointing to `minikube` you can run:
 
 ```
-$ kubectl config use-context minikube
-Switched to context "minikube".
+$ kubectl config use-context rancher-desktop
+Switched to context "rancher-desktop".
 ```
 
 Then change directory to project root you cloned the repo into.
@@ -69,14 +57,13 @@ Then change directory to project root you cloned the repo into.
 $ skaffold dev
 ```
 
-Figure out the address you need to visit by running `minikube ip` on another shell and
-paste it to your browser using `http://`.
+Now visit [https://localhost](https://localhost).
 
 # Invalid SSL Certificates (Self-Signed)
 
 Since the HTTPS in local development uses a self-signed certificate the browser displays red windows.
 
-In the case of *Google Chrome* the `NET::ERR_CERT_INVALID` message is shown. You can continue by typing on that screen `thisisunsafe`.
+In the case of *Google Chrome* the `NET::ERR_CERT_INVALID` message is shown. You can continue by opening up the "Advanced options" and clicking "Continue" or by typing on that screen `thisisunsafe`.
 
 # Debugging
 
@@ -133,18 +120,13 @@ For the frontend server side debugging, we could use a setup similar to the one 
 
 * [Debugging remote Node.js application running in a Docker container](https://codefresh.io/docker-tutorial/debug_node_in_docker/)
 
-# Docker Interaction
+## FAQs
 
-If you ever have to manipulate the builds of the Docker images for whatever reason, you can point your shell's Docker CLI to issue all the commands to Minikube's Docker daemon instead of your host machine's by running the following:
+### Why not minikube?
 
-```
-$ eval $(minikube docker-env)
-```
+For few reasons:
 
-Only on that shell you will be able to list all the containers, images, or run any other Docker command as you were inside the Minikube virtual machine.
-
-If you want to undo this action you can run:
-
-```
-$ eval $(minikube docker-env --unset)
-```
+1. Rancher Desktop uses k3s, which is a production-ready distribution, and minikube is intended only for development. For instance, [TrueNAS SCALE](https://www.truenas.com/truenas-scale/)'s app catalog uses k3s.
+2. It runs on VM, and that allows us to connect directly to its ports. I'm on a macOS and using minikube with using the virtualbox driver breaks. If you used `minikube` with the default docker driver or `k3d` since it uses Docker to build the Kubernetes distribution it makes it super difficult to reach directly to the node port without an ingress, proxy or service.
+3. If using `minikube` you would need to access the node by the `minikube ip`, but with Rancher Desktop I can simply `skaffold dev` and then go to `https://localhost` and `http://localhost` with no problems.
+4. Rancher Desktop has a UI and helps me a lot to transition away from Docker Desktop.
