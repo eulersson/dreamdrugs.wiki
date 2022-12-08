@@ -41,12 +41,12 @@ This instructions merely follow the points describe on the article aforementione
 It all boils down to create the cluster with:
 
 ```
-gcloud beta container --project "dreamdrugs" clusters create "dreamdrugs" \
+gcloud container --project "dreamdrugs" clusters create "dreamdrugs" \
   --zone "us-central1-a" \
   --no-enable-basic-auth \
   --release-channel "regular" \
   --machine-type "g1-small" \
-  --image-type "COS" \
+  --image-type "COS_CONTAINERD" \
   --disk-type "pd-standard" \
   --disk-size "10" \
   --metadata disable-legacy-endpoints=true \
@@ -67,6 +67,33 @@ gcloud beta container --project "dreamdrugs" clusters create "dreamdrugs" \
 > The command above might fail if you haven't enabled the Kubernetes Engine API for the project you created. Just follow the error message suggestion: "Kubernetes Engine API has not been used in project xxxxxxxxxxxx before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/container.googleapis.com/overview?project=xxxxxxxxxxxx then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.".
 
 I got this command by doing the manual cluster creation as described in the article, near the end on the browser google was suggesting me the equivalent API command to the action I was doing through their Web Console.
+
+## Cluster Access
+
+You will now get this message after creating the cluster:
+
+```
+CRITICAL: ACTION REQUIRED: gke-gcloud-auth-plugin, which is needed for continued use of kubectl, was not found or is not executable. Install gke-gcloud-auth-plugin for use with kubectl by following https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
+```
+
+Simply follow their instructions:
+
+```
+$ gcloud components install gke-gcloud-auth-plugin
+$ export USE_GKE_GCLOUD_AUTH_PLUGIN=True
+$ gcloud container clusters get-credentials dreamdrugs  --region us-central1-a
+$ kubectl config get-contexts
+CURRENT   NAME                                       CLUSTER                  AUTHINFO                  NAMESPACE
+          arn:aws:eks:...                            arn:aws:eks:...          arn:aws:eks:...
+          docker-desktop                             docker-desktop           docker-desktop        
+*         gke_dreamdrugs_us-central1-a_dreamdrugs    gke_dreamdrugs_us-...    gke_dreamdrugs_us-...
+          minikube                                   minikube                 minikube                  default
+          rancher-desktop                            rancher-desktop          rancher-desktop       
+
+
+```
+
+You will need `export USE_GKE_GCLOUD_AUTH_PLUGIN=True` to your shell profile file `~/.bashrc` or `~/.zshrc` so it gets set every time you run a new shell if you want to forget about it when accessing the Google Kubernetes Cluster.
 
 # Cloudflare
 
