@@ -130,7 +130,7 @@ Then assign a cluster admin role to your user in Kubernetes, which is the one _k
 
 ```
 # Ensure kubectl is pointing to GKE.
-gcloud container clusters get-credentials dreamdrugs
+gcloud container clusters get-credentials dreamdrugs --region us-central1-a
 
 # You can check you are indeed in the right context by checking the output of
 kubectl config get-contexts
