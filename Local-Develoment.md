@@ -14,6 +14,26 @@ Rancher Desktop > Preferences > Container Engine > dockerd (moby)
 
 If you want to know why I prefer Rancher Desktop over minikube check [[ Why not minikube? | Production-Setup#Why-not-minikube ]] on the FAQs section.
 
+After installing it configure your docker CLI (if you don't have it you must install it, e.g. `brew install docker`) to point to the Rancher Desktop docker daemon:
+
+```
+$ docker context ls
+NAME              DESCRIPTION                               DOCKER ENDPOINT                               KUBERNETES ENDPOINT                ORCHESTRATOR
+default *         Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                                                      swarm
+desktop-linux                                               unix:///Users/ramon/.docker/run/docker.sock
+rancher-desktop   Rancher Desktop moby context              unix:///Users/ramon/.rd/docker.sock           https://127.0.0.1:6443 (default)
+
+$ docker context use rancher-desktop
+rancher-desktop
+Current context is now "rancher-desktop"
+
+$ docker contet ls
+NAME                DESCRIPTION                               DOCKER ENDPOINT                               KUBERNETES ENDPOINT                ORCHESTRATOR
+default             Current DOCKER_HOST based configuration   unix:///var/run/docker.sock                                                      swarm
+desktop-linux                                                 unix:///Users/ramon/.docker/run/docker.sock
+rancher-desktop *   Rancher Desktop moby context              unix:///Users/ramon/.rd/docker.sock           https://127.0.0.1:6443 (default)
+```
+
 ## Setup Requirements
 
 If you are using Rancher Desktop you can skip reading this, but otherwise you have to be careful when choosing the Kubernetes provider (k3d, k3s, minikube, kind, ...).
