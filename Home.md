@@ -2,5 +2,5 @@ Welcome to **dreamdrug**'s Wiki! Here you will find information about provisioni
 
 * [Local Develpment](Local-Develoment)
 * [Proxying: Ingress (Traefik) or DaemonSet with NGINX](Proxying: Ingress (Traefik) or DaemonSet with NGINX)
-* [Production Setup](Production-Setup)
+* [Production Setup](Production Setup)
 * [Production Deployment](Production-Deployment)
