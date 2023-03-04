@@ -1,0 +1,6 @@
+This helm chart has the `ingress` value that can be set to `true` or `false`.
+
+If set to `true` it will deploy an ingress object thought to be used by a Traefik controller (it might work with other vendor controllers such as Google Cloud's or AWS's but don't be sure, it works if you run Rancher Desktop with the _Enable Traefik_ setting checked in). With the ingress option your cluster will already expose the 443 on each node and it would be Traefik who would be handling the request and proxying it to the correct service according to the rules defined in [ingress.yaml](https://github.com/docwhite/dreamdrugs/blob/master/deploy/dreamdrugs/templates/ingress.yaml).
+
+If set to `false` it won't deploy the ingress, and instead a DaemonSet will be created thus placing an nginx container on each Node of the cluster that would be listening to port 443, which would be proxying the request according to the rules in the `nginx.conf` specified in [nginx.yaml](https://github.com/docwhite/dreamdrugs/blob/master/deploy/dreamdrugs/templates/nginx.yaml). For this to work it's very important you **do not have Traefik running in your cluster** since if you do the NGINX container will fail creating because it would try to bind to the Node port 443 which would be already taken by Traefik.
+
