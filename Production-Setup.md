@@ -178,6 +178,8 @@ gcloud compute --project=dreamdrugs firewall-rules create http \
 
 First we need to build all the images that are needed to gcr.io and push them.
 
+If pushing fails because you are not authenticated you might want to do `gcloud auth configure-docker`.
+
 ```
 docker build -t gcr.io/dreamdrugs/backend ./backend
 docker push gcr.io/dreamdrugs/backend
