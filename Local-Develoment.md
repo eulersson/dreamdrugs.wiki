@@ -44,7 +44,7 @@ I stay away from ingress because having it means the cloud provisioner would pla
 
 More on that on [[ Production Setup - Overview | Production-Setup#overview ]].
 
-However if you still want to use whatever ingress controller you might have, make sure it is running in the cluster, and deploy the Helm chart with the value `ingress` to `false`, see [Proxying: Ingress (Traefik) or DaemonSet with NGINX](Proxying%3A-Ingress-%28Traefik%29-or-DaemonSet-with-NGINX) for more.
+However if you still want to use whatever ingress controller you might have, make sure it is running in the cluster, and deploy the Helm chart with the value `ingress` to `false`, see [Proxying: Ingress (Traefik) or DaemonSet with NGINX](Proxying:-Ingress-or-DaemonSet-with-NGINX) for more.
 
 # Skaffold
 
