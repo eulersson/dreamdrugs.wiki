@@ -193,6 +193,7 @@ Now you are ready to deploy the project to GKE! Find the Global API Key from you
 ```
 read -s CLOUDFLARE_GLOBAL_API_KEY
 helm upgrade --install --dependency-update dreamdrugs deploy/dreamdrugs \
+  --set ingress=false \
   --set backendImage=gcr.io/dreamdrugs/backend \
   --set frontendImage=gcr.io/dreamdrugs/frontend \
   --set redis.master.persistence.enabled=false \
